@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRONOS Horlogerie | Alta Relojoaria & Acessórios</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de Progresso de Leitura no Topo -->
+    <div id="scrollProgress" class="scroll-progress"></div>
+
+    <!-- Cabeçalho Fixo -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo" onclick="navigateToHome(event)">
+                <div class="logo-emblem">
+                    <span class="gear-spin">⚙</span>
+                </div>
+                <div>
+                    <h1>CRONOS</h1>
+                    <small>HORLOGERIE & ATELIER</small>
+                </div>
+            </a>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar marca, calibre, modelo ou artigo...">
+            </div>
+
+            <nav class="nav-actions">
+                <button class="nav-link" onclick="navigateToHome(event)">Acervo</button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    Sacola <span id="cartCount" class="badge">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- VISÃO 1: PÁGINA PRINCIPAL (VITRINE) -->
+    <main id="homeView">
+        <!-- Hero Banner com Relógio Mecânico Animado em Tempo Real -->
+        <section class="hero">
+            <div class="hero-glow"></div>
+            <div class="container hero-grid">
+                <div class="hero-text animate-fade-up">
+                    <span class="tag">COLEÇÃO 2026 • CURADORIA OFICIAL CRONOS</span>
+                    <h2>A Engenharia do Tempo em Tons de Safira</h2>
+                    <p>Relógios mecânicos suíços, cronógrafos de aviação, edições de mergulho profundo e artigos profissionais com opções personalizadas de pulseiras.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalogo" class="btn-primary">Explorar Acervo (20 Peças)</a>
+                        <button class="btn-outline" onclick="filterByCategory('Artigos')">Ver Artigos & Ferramentas</button>
+                    </div>
+                </div>
+
+                <!-- Mostrador Analógico Funcional em CSS/JS -->
+                <div class="hero-clock-wrapper animate-fade-up">
+                    <div class="live-watch">
+                        <div class="watch-bezel">
+                            <div class="watch-dial">
+                                <span class="dial-brand">CRONOS</span>
+                                <span class="dial-sub">AUTOMATIC • 300M</span>
+                                <div class="marker m-12"></div>
+                                <div class="marker m-3"></div>
+                                <div class="marker m-6"></div>
+                                <div class="marker m-9"></div>
+                                <div class="hand hour-hand" id="hourHand"></div>
+                                <div class="hand min-hand" id="minHand"></div>
+                                <div class="hand sec-hand" id="secHand"></div>
+                                <div class="center-pin"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="clock-caption">Horário Oficial de Brasília • Movimento Contínuo</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros -->
+        <section id="catalogo" class="catalog-section container">
+            <div class="filters-bar">
+                <div class="filter-group" id="categoryFilters">
+                    <button class="filter-btn active" data-category="todos">Todos (20)</button>
+                    <button class="filter-btn" data-category="Luxo Suíço">Luxo Suíço</button>
+                    <button class="filter-btn" data-category="Mergulho">Mergulho (Diver)</button>
+                    <button class="filter-btn" data-category="Cronógrafo">Cronógrafos</button>
+                    <button class="filter-btn" data-category="GMT & Aviação">GMT & Aviação</button>
+                    <button class="filter-btn" data-category="Clássico">Clássicos / Dress</button>
+                    <button class="filter-btn" data-category="Artigos">Artigos de Relojoaria</button>
+                </div>
+
+                <div class="sort-group">
+                    <label for="brandFilter">Marca:</label>
+                    <select id="brandFilter">
+                        <option value="todas">Todas as Marcas</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div id="productsGrid" class="products-grid">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- VISÃO 2: PÁGINA INDIVIDUAL DO PRODUTO -->
+    <section id="productDetailView" class="product-detail-view hidden">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="navigateToHome(event)">← Voltar ao Acervo Cronos</a>
+                <span id="breadcrumbCategory">/ Categoria</span>
+                <span id="breadcrumbTitle">/ Modelo</span>
+            </div>
+
+            <div id="productDetailContent" class="detail-container">
+                <!-- Preenchido dinamicamente ao clicar em um relógio -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Notificação Flutuante (Toast) -->
+    <div id="toastNotification" class="toast">Peça adicionada à sua sacola Cronos!</div>
+
+    <!-- Gaveta Lateral do Carrinho -->
+    <aside id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Sacola Cronos</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Itens adicionados -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>
+                <strong id="cartTotalValue">R$ 0,00</strong>
+            </div>
+            <button class="btn-primary full-width" onclick="checkout()">Finalizar Pedido com Seguro</button>
+        </div>
+    </aside>
+    <div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>CRONOS HORLOGERIE</h4>
+                <p>Boutique especializada em alta relojoaria, peças de coleção, pulseiras sob medida e instrumentos profissionais para relojoeiros.</p>
+            </div>
+            <div>
+                <h4>Garantia & Autenticidade</h4>
+                <p>Todas as peças acompanham certificado de origem, número de série verificado e nota fiscal da distribuidora autorizada.</p>
+            </div>
+            <div>
+                <h4>Atendimento Concierge</h4>
+                <p>Segunda a Sábado, das 09h às 20h<br>concierge@cronoshorlogerie.com.br</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
